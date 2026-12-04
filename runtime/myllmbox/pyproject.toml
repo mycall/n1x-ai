@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "n1x-fastq-loader"
+version = "0.1.0"
+description = "FastQ text-target weight loader for MyLLMBox on N1X"
+requires-python = ">=3.10"
+
+[project.entry-points."vllm.general_plugins"]
+infernix_fastq = "fastq_loader:register"
+
+[project.scripts]
+n1x-prepare-fastq = "prepare_fastq:main"
+
+[tool.setuptools]
+py-modules = ["fastq_loader", "fastq_text", "fastq_experts", "fastq_ple", "fastq_linear", "prepare_fastq"]

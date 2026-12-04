@@ -106,6 +106,8 @@ To opt out, first run `n1x.ps1 stop` if you want to remove existing registration
 
 ## Memory headroom
 
+For MyLLMBox profiles, `ContainerMemoryGiB` in `config.local.psd1` sets the WSLC container's Linux memory limit in whole GiB. It is unset by default. This can help Linux reclaim memory during model loading before Windows reaches its reserve. A limit below the workload's working set can slow loading or cause a container out-of-memory exit.
+
 `WindowsMinimumGiB` defaults to 4. Startup and monitoring check both free physical RAM and Windows commit headroom, the remaining Windows allocation allowance. The GPU partition and `KvCacheBytes` are separate settings. See [memory monitoring and partition checks](LMCache.md#memory-budget) for runtime behavior; the scripts do not change the hardware partition.
 
 ## Output allowance

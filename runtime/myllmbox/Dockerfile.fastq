@@ -1,0 +1,6 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+COPY . /opt/n1x-fastq-loader/
+RUN python3 -m pip install --no-build-isolation --no-deps /opt/n1x-fastq-loader
+ENV PYTHONPATH=/source
+ENTRYPOINT ["vllm"]

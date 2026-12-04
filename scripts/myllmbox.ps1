@@ -74,6 +74,11 @@ function Get-N1xMyllmboxArguments {
         '--gpus','all','--shm-size','1g','--stop-timeout','60','--ulimit','memlock=-1:-1',
         '--publish',"${publish}:$($Config.Port):8000",'--volume',"$($paths.Model):/model:ro",
         '--volume',"$($paths.Drafter):/drafter:ro")
+    if($Config.ContainsKey('ContainerMemoryGiB')){
+        $limit=$Config.ContainerMemoryGiB
+        if($limit -isnot [int] -or $limit -lt 1){throw 'ContainerMemoryGiB must be a positive integer'}
+        $arguments+=@('--memory',"${limit}g")
+    }
     if(-not($Config.ContainsKey('MyllmboxCheckpointPle') -and $Config.MyllmboxCheckpointPle)){
         $arguments+=@('--volume',"$($Config.PleVolume):/ple-table-fp8:ro")
     }
@@ -90,6 +95,9 @@ function Get-N1xMyllmboxArguments {
         '--max-num-batched-tokens',[string]$Config.BatchedTokens,'--kv-cache-memory-bytes',[string]$Config.KvCacheBytes,
         '--kv-cache-dtype',$Config.KvCacheDtype,'--compilation-config',($compilation|ConvertTo-Json -Depth 4 -Compress),
         '--speculative-config',($spec|ConvertTo-Json -Depth 4 -Compress))
+    if($Config.ContainsKey('MyllmboxExecutorBackend')){
+        $arguments+=@('--distributed-executor-backend',[string]$Config.MyllmboxExecutorBackend)
+    }
     return $arguments
 }
 

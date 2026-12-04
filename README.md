@@ -52,3 +52,5 @@ git clone --branch n1x https://github.com/mycall/Infernix-dgx-spark-gb10.git ../
 ```
 
 Use `http://127.0.0.1:8001/v1` with model ID `infernix-hc4`. This profile uses DFlash2 K3, eight lanes, and eager CUDA execution. Select a different engine checkout or volume with `InfernixRoot` or `InfernixVolume` in `config.local.psd1`. The running model owns the GPU; stop it before starting another large engine.
+
+For the MyLLMBox text server using FastQ-RHT16 weights, see the [FastQ preparation and launch guide](runtime/myllmbox/FastQ.md).
