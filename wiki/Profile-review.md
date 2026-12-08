@@ -1,6 +1,6 @@
 # Serving profiles
 
-Start with **`qwen38fn-best`** for the standard 96 GiB installation. It uses the 4-bit AutoRound target (W4), DFlash2 with three draft tokens, a 15 GiB key/value (KV) cache, and an 8,192-token prefill batch. It completed 48/48 near-full tool tasks with two and four clients. At four clients, it processed about 31% more correct tasks per second than the 11 GiB control. The two-client control was incomplete. [Default profile comparison](96GiB-comparison-campaign.md)
+Start with **`qwen38fn-best`** for the standard 96 GiB installation. It uses the 4-bit AutoRound target (W4), DFlash2 with three draft tokens, a 15 GiB BF16 attention key/value (KV) cache, and an 8,192-token prefill batch. The previous FP8 attention KV configuration completed 48/48 near-full tool tasks with two and four clients. At four clients, it processed about 31% more correct tasks per second than the 11 GiB control. The two-client control was incomplete. [Default profile comparison](96GiB-comparison-campaign.md)
 
 ## Choose by workload
 

@@ -9,9 +9,7 @@ max-model-len: 262144
 max-num-seqs: 8
 max-num-batched-tokens: 8192
 kv-cache-memory-bytes: 16106127360
-kv-cache-dtype: fp8
-kv-cache-dtype-skip-layers:
-- sliding_window
+kv-cache-dtype: auto  # BF16 target KV follows the compute dtype.
 mamba-ssm-cache-dtype: float32
 mamba-cache-mode: align
 block-size: 4096

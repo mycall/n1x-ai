@@ -1,6 +1,6 @@
 @{
     # Exact model, drafter and prepared PLE files: wiki/Model-assets.md and wiki/data/model-assets.json.
-    # Selected 96 GiB deployment: 48/48 C2/C4 tool tasks. No matched 88 GiB control.
+    # The previous FP8 target KV configuration passed 48/48 C2/C4 tool tasks.
     # See wiki/96GiB-comparison-campaign.md and wiki/Profile-review.md.
     Backend = 'wslc-myllmbox'
     Image = 'n1x-ai:mbx-setup-1447755d89af469f894bfa8dcb51506d'
@@ -19,7 +19,7 @@
     MaxSequences = 8
     BatchedTokens = 8192
     KvCacheBytes = '16106127360'
-    KvCacheDtype = 'fp8'
+    KvCacheDtype = 'auto'
     CacheBlockTokens = 4096
     LmcacheChunkTokens = 4096
     Mtp = $false
